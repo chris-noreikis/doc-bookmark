@@ -1,0 +1,10 @@
+.container {
+    height: 400px;
+    width: 350px;
+    padding: 2rem;
+}
+
+.selectNavButton {
+    height: 40px;
+    width: 100%;
+}

@@ -1,22 +1,22 @@
-import crxLogo from '@/assets/crx.svg'
-import reactLogo from '@/assets/react.svg'
-import viteLogo from '@/assets/vite.svg'
-import HelloWorld from '@/components/HelloWorld'
-import './App.css'
+import styles from './App.module.css'
 
 export default function App() {
+    const sendMessageToContent = async () => {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+
+        const resp = await chrome.tabs.sendMessage(
+            tab.id!,
+            {type: '[POPUP]_START_MARKING'}
+        );
+
+        console.log("=============> resp: ", resp);
+    };
+
   return (
-    <div>
-      <a href="https://vite.dev" target="_blank" rel="noreferrer">
-        <img src={viteLogo} className="logo" alt="Vite logo" />
-      </a>
-      <a href="https://reactjs.org/" target="_blank" rel="noreferrer">
-        <img src={reactLogo} className="logo react" alt="React logo" />
-      </a>
-      <a href="https://crxjs.dev/vite-plugin" target="_blank" rel="noreferrer">
-        <img src={crxLogo} className="logo crx" alt="crx logo" />
-      </a>
-      <HelloWorld msg="Vite + React + CRXJS" />
+    <div className={styles.container}>
+        <button className={styles.selectNavButton} onClick={sendMessageToContent}>
+            Select Nav
+        </button>
     </div>
   )
 }

@@ -1,0 +1,5 @@
+.devMarkerHighlight {
+    outline: 3px solid #0066ff !important;
+    outline-offset: 2px !important;
+    background-color: rgba(0, 102, 255, 0.1) !important;
+}
