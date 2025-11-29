@@ -19,7 +19,6 @@ function App() {
         }
 
         function onMouseOver(e: MouseEvent) {
-            console.log("=============> e.target 1: ", e.target);
             if (e.target instanceof Element) {
                 e.target.classList.add(styles.devMarkerHighlight)
                 e.stopPropagation();
@@ -33,11 +32,12 @@ function App() {
         }
 
         function onClick(e: MouseEvent) {
-            console.log("=============> e.target 2: ", e.target);
-            e.stopPropagation();
+            setIsMarking(false);
+            const target = e.target as HTMLElement;
+            const chapters = Array.from(target.querySelectorAll('a')).map(node => node.textContent);
             chrome.runtime.sendMessage({
-                action: 'saveData',
-                data: {url: location.href, time: Date.now()}
+                action: '[CONTENT]_SAVE_CHAPTERS',
+                chapters: chapters
             });
         }
 

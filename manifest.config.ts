@@ -16,12 +16,14 @@ export default defineManifest({
     },
     permissions: [
         'contentSettings',
+        'sidePanel',
+        'storage'
     ],
+    side_panel: {
+        default_path: 'src/panel/index.html',
+    },
     content_scripts: [{
         js: ['src/content/main.tsx'],
         matches: ['https://*/*'],
     }],
-    background: {
-        service_worker: 'src/background/background.ts'
-    }
 })
