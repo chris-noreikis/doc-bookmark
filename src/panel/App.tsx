@@ -25,9 +25,6 @@ export default function App() {
         );
     };
 
-    console.log("=============> \"hi\": ", "hi");
-
-
     useEffect(() => {
         chrome.runtime.onMessage.addListener((request) => {
             setChapters(request.chapters);
@@ -72,8 +69,6 @@ export default function App() {
                 const bookmarkIndex = bookmarks.findIndex(b => b.name === bookmark?.name);
                 if (bookmarkIndex !== -1) {
                     const chapterIndex = bookmark.chapters.findIndex(c => c.name === chapter.name);
-                    console.log("=============> chapter: ", chapter);
-                    console.log("=============> chapterIndex: ", chapterIndex);
                     if (chapterIndex !== -1) {
                         draft[bookmarkIndex].chapters[chapterIndex].read = !chapter.read;
                     }
