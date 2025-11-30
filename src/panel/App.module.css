@@ -8,3 +8,8 @@
     height: 40px;
     width: 100%;
 }
+
+.chapterRow {
+    display: flex;
+    gap: 0.5rem;
+}
